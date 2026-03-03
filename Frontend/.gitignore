@@ -1,0 +1,47 @@
+# This folder's .gitignore is a safety net.
+# The root .gitignore already covers everything below.
+# See: ../.gitignore
+
+# Dependencies
+/node_modules
+/.pnp
+.pnp.js
+.yarn/install-state.gz
+
+# Next.js build output
+/.next/
+/out/
+/build
+
+# TypeScript build info
+*.tsbuildinfo
+next-env.d.ts
+
+# Vercel
+.vercel
+
+# Environment / secrets
+.env
+.env.local
+.env.*.local
+.env.production
+.env.development
+
+# Testing
+/coverage
+
+# Debug logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temp / scratch files
+tailwind-error.log
+temp_*.json
+home_dump.html
+verify_contact.js

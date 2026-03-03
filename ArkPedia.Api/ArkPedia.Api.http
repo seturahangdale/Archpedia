@@ -1,0 +1,6 @@
+@ArkPedia.Api_HostAddress = http://localhost:5082
+
+GET {{ArkPedia.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
