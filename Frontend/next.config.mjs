@@ -30,6 +30,11 @@ const nextConfig = {
                 protocol: 'http',
                 hostname: 'localhost',
                 port: '5084',
+            },
+            {
+                protocol: 'https',
+                hostname: 'arch-api.indusanalytics.co.in',
+                pathname: '/**',
             }
         ],
     },

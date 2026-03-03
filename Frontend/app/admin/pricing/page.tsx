@@ -11,9 +11,10 @@ export default function PricingPage() {
     const [newFeature, setNewFeature] = useState('');
     const [saving, setSaving] = useState(false);
     const [success, setSuccess] = useState(false);
+    const [fetchError, setFetchError] = useState(false);
 
     useEffect(() => {
-        fetchPlans();
+        fetchPlans().catch(() => setFetchError(true));
     }, [fetchPlans]);
 
     // Set initial selected plan after loading
@@ -57,6 +58,27 @@ export default function PricingPage() {
             <div className="flex flex-col items-center justify-center h-96">
                 <Loader2 className="w-8 h-8 animate-spin text-blue-600 mb-4" />
                 <p className="text-slate-500">Loading pricing plans...</p>
+            </div>
+        );
+    }
+
+    if (fetchError || (!loading && plans.length === 0)) {
+        return (
+            <div className="flex flex-col items-center justify-center h-96 gap-4">
+                <div className="w-16 h-16 rounded-full bg-red-50 flex items-center justify-center">
+                    <X className="w-8 h-8 text-red-400" />
+                </div>
+                <div className="text-center">
+                    <h3 className="text-lg font-bold text-slate-800">Could not load pricing plans</h3>
+                    <p className="text-sm text-slate-500 mt-1">The API server may be unreachable. Check your backend connection.</p>
+                    <p className="text-xs text-slate-400 mt-1 font-mono">{process.env.NEXT_PUBLIC_API_URL || 'API URL not set'}</p>
+                </div>
+                <button
+                    onClick={() => { setFetchError(false); fetchPlans().catch(() => setFetchError(true)); }}
+                    className="px-6 py-2 bg-blue-600 text-white rounded-lg text-sm font-semibold hover:bg-blue-700 transition"
+                >
+                    Retry
+                </button>
             </div>
         );
     }
